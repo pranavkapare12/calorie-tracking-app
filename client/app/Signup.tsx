@@ -2,10 +2,12 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { Checkbox } from "react-native-paper";
+import Toast from "react-native-toast-message";
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Fontisto from 'react-native-vector-icons/Fontisto';
+import FunctionToast from "../src/Toast/Toast.js";
 
 
 export default function Signup() {
@@ -27,30 +29,35 @@ export default function Signup() {
     const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
 
     if (!userData.name.trim()) {
-      alert("User Name is Required")
+      FunctionToast('error','USERNAME','USERNAME IS REQUIRED','bottom')
       return;
     }
     if (!userData.email.trim()) {
-      alert("Email is Required")
+      FunctionToast('error','EMAIL','EMAIL IS REQUIRED','bottom')
       return;
     }
     if (!userData.password.trim() || !userData.conform_Password.trim()) {
-      alert("Passwords are required")
+      FunctionToast('error','PASSWORD','PASSWORD IS REQUIRED','bottom')
       return;
     }
-
     if(!usernameRegex.test(userData.name)){
-      alert("Invalid UserName")
+      FunctionToast('error','USERNAME','INVALID USERNAME','bottom')
       return;
     }
-
     if(!emailRegex.test(userData.email)){
-      alert("Invalid Email")
+      FunctionToast('error','EMAIL','INVALID EMAIL','bottom')
       return;
     }
-
     if(!passwordRegex.test(userData.password) || !passwordRegex.test(userData.conform_Password)){
-      alert("Invalid Password")
+      FunctionToast('error','PASSWORD','INVALID PASSWORD','bottom')
+      return;
+    }
+    if(userData.password !== userData.conform_Password){
+      FunctionToast('error','PASSWORD','PASSWORD AND CONFORM PASSWORD DIFFRENT','bottom')
+      return;
+    }
+    if(!check){
+      FunctionToast('error','Terms and Conditions','Terms and Conditions Not Checked','bottom')
       return;
     }
 
@@ -67,7 +74,7 @@ export default function Signup() {
         flex: 1,
         alignItems: "center",
       }}>
-
+      <Toast />
       <View style={{ width: "100%", height: height * 0.1, justifyContent: "center", marginVertical: 5, borderRadius: 10, paddingLeft: 5 }}>
         <Text style={{ fontWeight: "bold", fontSize: 20 }}>𝖢𝗋𝖾𝖺𝗍𝖾 𝖠𝖼𝖼𝗈𝗎𝗇𝗍</Text>
         <Text>𝗌𝗍𝖺𝗋𝗍 𝗒𝗈𝗎𝗋 𝗃𝗈𝗎𝗋𝗇𝖾𝗒 𝗍𝗈𝗐𝖺𝗋𝖽 𝖺 𝗁𝖾𝖺𝗅𝗍𝗁𝗂𝖾𝗋 𝗒𝗈𝗎</Text>
