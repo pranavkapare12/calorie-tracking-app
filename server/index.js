@@ -11,8 +11,8 @@ app.use(cors({
     "origin":"*",
     optionsSuccessStatus: 200  
 }))
-app.use(express.json())
 
+app.use(express.json())
 app.get('/',(req,res)=>{
     res.status(200).json({
         "message":"SERVER IS WORKING CORRECTLY"
@@ -22,6 +22,6 @@ app.get('/',(req,res)=>{
 app.use("/api/auth",auth_route)
 app.use("/api/goal",goal_route)
 
-app.listen(3000,()=>{
+app.listen(3000,"0.0.0.0",()=>{
     console.log("THE SERVER IS RUNNING ON 3000 PORT")
 })

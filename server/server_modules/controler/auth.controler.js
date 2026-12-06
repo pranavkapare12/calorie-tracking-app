@@ -83,9 +83,25 @@ const logout = (req, res) => {
 }
 
 const sendMail = async (req,res) =>{
-    const { email , otp } = req.body;
+    const { email  } = req.body;
+    let otp = Math.floor(100000 + Math.random() * 900000);
     let subject = "Cal Tracker Email Verification "
     let body = `<h4>OTP</h4> <p> Hello Uesr the otp of cal tracker ${otp} do Not share this otp</p>`
+    let otp_hash = await hashPassword(otp.toString())
+
+    try{
+        let ack = await prism.emailOTP.create({
+            data:{
+                email:email,
+                otpHash:otp_hash,
+                expiresAt: new Date(Date.now() + 1.5 * 60 * 1000),
+                attempts: 10,
+                createdAt: new Date(Date.now())
+            }
+        })
+    }catch(err){
+        return res.status(500).json({ "message" : "Fail to Send Mail" , "verified" : false})
+    }
     let ack = await sendEmail(email,subject,body)
     if ((ack.accepted).length > 0)
         return res.status(200).json({ "message" : "Mail Send" , "verified" : true })
@@ -93,4 +109,26 @@ const sendMail = async (req,res) =>{
         return res.status(501).json({ "message" : "Fail to Send Mail" , "verified" : false})
 }
 
-export { loging, logout, signup, sendMail }
+const isEmailExist = async (req,res) =>{
+    const { email } = req.body;
+
+    const data = await prism.users.findMany({
+        where:{
+            email:email
+        }
+    })
+
+    if(data.length > 0){
+        return res.status(300).json({
+            "message":"User Already Exist",
+            "UserExist":true
+        })
+    }
+    
+    return res.status(200).json({
+        "message":"User Not Found"
+    })
+
+}
+
+export { loging, logout, signup, sendMail , isEmailExist}
