@@ -1,20 +1,17 @@
-import { Text, View, ScrollView, Image, TextInput, Pressable } from "react-native";
 import { useRouter } from "expo-router";
-import { useWindowDimensions } from "react-native";
-import Fontisto from 'react-native-vector-icons/Fontisto';
-import Feather from 'react-native-vector-icons/Feather';
+import { Image, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import Entypo from 'react-native-vector-icons/Entypo';
+import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import { Platform } from "react-native";
+import Fontisto from 'react-native-vector-icons/Fontisto';
 
-import { useState } from "react"
+import { useState } from "react";
 export default function Login() {
     const route = useRouter()
     function signUp() {
         route.replace("/(protected)/First")
     }
     const { height, width } = useWindowDimensions()
-
     const [toggle, setToggel] = useState(false)
 
     return (

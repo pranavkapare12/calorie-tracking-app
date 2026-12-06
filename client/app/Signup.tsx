@@ -21,6 +21,46 @@ export default function Signup() {
     conform_Password: "",
   });
 
+  function Submint_Form() {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+
+    if (!userData.name.trim()) {
+      alert("User Name is Required")
+      return;
+    }
+    if (!userData.email.trim()) {
+      alert("Email is Required")
+      return;
+    }
+    if (!userData.password.trim() || !userData.conform_Password.trim()) {
+      alert("Passwords are required")
+      return;
+    }
+
+    if(!usernameRegex.test(userData.name)){
+      alert("Invalid UserName")
+      return;
+    }
+
+    if(!emailRegex.test(userData.email)){
+      alert("Invalid Email")
+      return;
+    }
+
+    if(!passwordRegex.test(userData.password) || !passwordRegex.test(userData.conform_Password)){
+      alert("Invalid Password")
+      return;
+    }
+
+    route.push({
+      pathname: "/OTP",
+      params: { userData: JSON.stringify(userData) }
+    })
+  }
+
+
   return (
     <ScrollView
       contentContainerStyle={{
@@ -34,7 +74,7 @@ export default function Signup() {
       </View>
 
       <View style={{ width: "100%", backgroundColor: "", marginVertical: 5, borderRadius: 10, padding: 10 }}>
-
+        {/* TEXT INPUT : Full Name */}
         <Text style={{ fontWeight: "bold", fontSize: 12 }}>𝖥𝗎𝗅𝗅 𝖭𝖺𝗆𝖾</Text>
         <View style={{ width: "100%", backgroundColor: "#57585920", flexDirection: "row", alignItems: "center", paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10, marginVertical: 10, display: "flex" }}>
           <FontAwesome name="user" color="#000" size={20} style={{ opacity: 0.5, marginHorizontal: 10, flexBasis: "7%" }} />
@@ -47,6 +87,7 @@ export default function Signup() {
           />
         </View>
 
+        {/* TEXT INPUT : EMail */}
         <Text style={{ fontWeight: "bold", fontSize: 12 }}>𝖤𝗆𝖺𝗂𝗅</Text>
         <View style={{ width: "100%", backgroundColor: "#57585920", flexDirection: "row", alignItems: "center", paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10, marginVertical: 10, display: "flex" }}>
           <Fontisto name="email" color="#000" size={20} style={{ opacity: 0.5, marginHorizontal: 10, flexBasis: "7%" }} />
@@ -59,7 +100,7 @@ export default function Signup() {
           />
         </View>
 
-
+        {/* TEXT INPUT : Password */}
         <Text style={{ fontWeight: "bold", fontSize: 12 }}>𝖯𝖺𝗌𝗌𝗐𝗈𝗋𝖽</Text>
         <View style={{ width: "100%", backgroundColor: "#57585920", flexDirection: "row", alignItems: "center", paddingHorizontal: 20, paddingVertical: 5, borderRadius: 10, marginVertical: 10, display: "flex" }}>
           <Feather name="lock" color="#000" size={20} style={{ opacity: 0.5, marginHorizontal: "1%", flexBasis: "10%" }} />
@@ -80,7 +121,7 @@ export default function Signup() {
           />
         </View>
 
-
+        {/* TEXT Input : Conform Password */}
         <Text style={{ fontWeight: "bold", fontSize: 12 }}>𝖢𝗈𝗇𝖿𝗂𝗋𝗆 𝖯𝖺𝗌𝗌𝗐𝗈𝗋𝖽</Text>
         <View style={{ width: "100%", backgroundColor: "#57585920", flexDirection: "row", alignItems: "center", paddingHorizontal: 20, paddingVertical: 5, borderRadius: 10, marginVertical: 10, display: "flex" }}>
           <Feather name="lock" color="#000" size={20} style={{ opacity: 0.5, marginHorizontal: "1%", flexBasis: "10%" }} />
@@ -98,9 +139,8 @@ export default function Signup() {
         </View>
       </View>
 
-
-
-      <View style={{ width: "100%", justifyContent: "center", alignItems: "center", marginBottom:10, borderRadius: 10, paddingLeft: 5, display: "flex", flexDirection: "row", gap: 5 }}>
+      {/* Check box : Terms and conditions */}
+      <View style={{ width: "100%", justifyContent: "center", alignItems: "center", marginBottom: 10, borderRadius: 10, paddingLeft: 5, display: "flex", flexDirection: "row", gap: 5 }}>
         <Checkbox
           status={check ? "checked" : "unchecked"}
           onPress={() => setCheck(!check)}
@@ -112,9 +152,10 @@ export default function Signup() {
         <Text style={{ color: "#0059ff", marginHorizontal: 0, opacity: 0.5, fontSize: 10 }}>𝖯𝗋𝗂𝗏𝖺𝖼𝗒 𝖯𝗈𝗂𝗅𝖼𝗒</Text>
       </View>
 
+      {/*  */}
       <View style={{ width: "100%", height: height * 0.05, justifyContent: "center", alignItems: "center", marginVertical: 5, paddingHorizontal: 20, backgroundColor: "#00C754", borderRadius: 10 }}>
         <Pressable
-        // disabled
+          // disabled
           style={({ pressed }) => [
             {
               width: "100%",
@@ -123,13 +164,10 @@ export default function Signup() {
               alignItems: "center"
             },
             pressed && {
-              transform:[{scale:0.9}]
+              transform: [{ scale: 0.9 }]
             }
           ]}
-          onPress={() => route.push({
-            pathname:"/OTP",
-            params:{ userData : JSON.stringify(userData) }
-          })}
+          onPress={() => { Submint_Form ()}}
         >
           <Text style={{ color: "white" }}>𝖲𝗂𝗀𝗇 𝖴𝗉</Text>
         </Pressable>
