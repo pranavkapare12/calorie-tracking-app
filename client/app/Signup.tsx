@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
@@ -16,14 +17,16 @@ export default function Signup() {
   const [toggle, setToggel] = useState(false)
   const [toggle1, setToggel1] = useState(false)
   const [check, setCheck] = useState(false)
+  const [loader,setLoader] = useState(false)
   const [userData, setUserData] = useState({
     name: "",
     email: "",
     password: "",
     conform_Password: "",
+    intervel: false
   });
 
-  function Submint_Form() {
+  async function Submint_Form() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
@@ -60,7 +63,14 @@ export default function Signup() {
       FunctionToast('error','Terms and Conditions','Terms and Conditions Not Checked','bottom')
       return;
     }
-
+    setUserData({...userData , intervel: true})
+    try{
+      let data = await axios.post("http://10.132.49.3:3000/api/auth/mailExist", userData);
+    }
+    catch(error : any){
+      FunctionToast('error','Email','Email Already Exist','bottom')
+      return;
+    }
     route.push({
       pathname: "/OTP",
       params: { userData: JSON.stringify(userData) }
