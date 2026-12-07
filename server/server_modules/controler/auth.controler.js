@@ -83,7 +83,8 @@ const logout = (req, res) => {
 }
 
 const sendMail = async (req,res) =>{
-    const { email  } = req.body;
+    const { email } = req.body;
+
     let otp = Math.floor(100000 + Math.random() * 900000);
     let subject = "Cal Tracker Email Verification "
     let body = `<h4>OTP</h4> <p> Hello Uesr the otp of cal tracker ${otp} do Not share this otp</p>`
@@ -131,4 +132,55 @@ const isEmailExist = async (req,res) =>{
 
 }
 
-export { loging, logout, signup, sendMail , isEmailExist}
+const verifyOtp = async (req,res) =>{
+    const { email, otp } = req.body;
+    try{
+        let data = await prism.emailOTP.findFirst({
+            where:{
+                email:email,
+            }
+        })
+        if (data.length === 0){
+            return res.status(404).json({
+                "message":"OTP Not Found"
+            })
+        }
+
+        let isOtpValid = await compareHash(otp.toString(),data.otpHash)
+
+        if (!isOtpValid){
+            let attempts = data.attempts - 1;
+            await prism.emailOTP.update({
+                where:{
+                    email:email 
+                },
+                data:{
+                    attempts:attempts
+                }
+            })
+            return res.status(400).json({
+                "message":"Invalid OTP"
+            })
+        }
+
+        await prism.emailOTP.delete({
+            where:{
+                email:email
+            }
+        })
+
+        return res.status(200).json({
+            "message":"OTP Verified",
+            otpVerified:true
+        })
+
+
+    }catch(err){
+        console.log(err)
+        return res.status(500).json({
+            "message":"Fail to Verify OTP"
+        })
+    }
+}
+
+export { loging, logout, signup, sendMail , isEmailExist , verifyOtp }
