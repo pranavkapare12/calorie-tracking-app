@@ -9,7 +9,7 @@ import Icon from "react-native-vector-icons/MaterialIcons"
 
 export default function OTP() {
   let { userData } = useLocalSearchParams<{ userData: string }>()
-  const parsed = userData ? JSON.parse(userData) : {}
+  let parsed = userData ? JSON.parse(userData) : {}
   const [otp, setOtp] = useState(0)
   const [checkOtp , setCheckOtp] = useState(0);
   const [second, setSecond] = useState(0)
@@ -24,12 +24,19 @@ export default function OTP() {
 
   async function submit(){
     try{
-      console.log("Execute")
       let verifyOtpData = { email:parsed.email , otp:otp }
       let data = await axios.post("http://10.132.49.3:3000/api/auth/verifyOtp",verifyOtpData);
       if (data.data.otpVerified){
         FunctionToast('success',"Otp","Otp Verification Complete","bottom")
         setOtp(0)
+        let submitData = {
+          user_name : parsed.name,
+          email : parsed.email,
+          password : parsed.password,
+          profile_pic : ""
+        }
+        data = await axios.post("http://10.132.49.3:3000/api/auth/signup",submitData)
+        console.log(data.data)
       }
     }
     catch(err){
