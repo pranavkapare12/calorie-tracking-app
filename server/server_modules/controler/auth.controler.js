@@ -68,7 +68,7 @@ const signup =async (req, res) => {
 
     return res.status(201).json({
         "message":"USER CREATE SUCCESSFULLY",
-        "data": result
+        data: result
     });
 }
 
