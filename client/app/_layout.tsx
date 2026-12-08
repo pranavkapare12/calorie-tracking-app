@@ -7,6 +7,7 @@ export default function RootLayout() {
     <Stack screenOptions={{ headerShown: false }} >
       <Stack.Screen name="Signup" />
       <Stack.Screen name="(protected)" />
+      <Stack.Screen name="(user_details)" />
     </Stack>
   </SafeAreaProvider>
 }

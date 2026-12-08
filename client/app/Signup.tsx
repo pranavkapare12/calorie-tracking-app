@@ -26,6 +26,9 @@ export default function Signup() {
     intervel: false
   });
 
+  // console.log(process.env.EXPO_PUBLIC_URL)
+
+
   async function Submint_Form() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
@@ -65,9 +68,10 @@ export default function Signup() {
     }
     setUserData({...userData , intervel: true})
     try{
-      let data = await axios.post("http://10.132.49.3:3000/api/auth/mailExist", userData);
+      let data = await axios.post(`${process.env.EXPO_PUBLIC_URL}/api/auth/mailExist`, userData);
     }
     catch(error : any){
+      // console.log(error)
       FunctionToast('error','Email','Email Already Exist','bottom')
       return;
     }

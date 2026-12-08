@@ -1,13 +1,15 @@
 import FunctionToast from "@/src/Toast/Toast"
 import axios from "axios"
-import { useLocalSearchParams } from "expo-router"
+import { useLocalSearchParams, useRouter } from "expo-router"
 import { useEffect, useState } from "react"
 import { Pressable, Text, View } from "react-native"
 import { OtpInput } from "react-native-otp-entry"
 import Toast from "react-native-toast-message"
 import Icon from "react-native-vector-icons/MaterialIcons"
+import { storeData } from "../src/async_storage/Async_Storage.js"
 
 export default function OTP() {
+  const route = useRouter()
   let { userData } = useLocalSearchParams<{ userData: string }>()
   let parsed = userData ? JSON.parse(userData) : {}
   const [otp, setOtp] = useState(0)
@@ -16,7 +18,7 @@ export default function OTP() {
 
   async function sendOtp() {
     try{
-      let data = await axios.post("http://10.132.49.3:3000/api/auth/sendmail",parsed);
+      let data = await axios.post(`${process.env.EXPO_PUBLIC_URL}/api/auth/sendmail`,parsed);
       FunctionToast('success',"Otp","Otp send Successfully","bottom")
     }catch(err){
     }
@@ -25,7 +27,7 @@ export default function OTP() {
   async function submit(){
     try{
       let verifyOtpData = { email:parsed.email , otp:otp }
-      let data = await axios.post("http://10.132.49.3:3000/api/auth/verifyOtp",verifyOtpData);
+      let data = await axios.post(`${process.env.EXPO_PUBLIC_URL}/api/auth/verifyOtp`,verifyOtpData);
       if (data.data.otpVerified){
         FunctionToast('success',"Otp","Otp Verification Complete","bottom")
         setOtp(0)
@@ -35,8 +37,13 @@ export default function OTP() {
           password : parsed.password,
           profile_pic : ""
         }
-        data = await axios.post("http://10.132.49.3:3000/api/auth/signup",submitData)
-        console.log(data.data)
+        data = await axios.post(`${process.env.EXPO_PUBLIC_URL}/api/auth/signup`,submitData)
+        if (data.status === 201 ){
+          await storeData("UserData",data.data.data)
+          if(route.canDismiss())
+            route.dismissAll(); 
+          route.replace("/(user_details)/Details")
+        }
       }
     }
     catch(err){
